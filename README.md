@@ -1,22 +1,29 @@
 # Mitra Abadi E-Ticket
 
-Portal prototipe E-Ticket untuk **Mitra Abadi Transport** (PT MBAREP JAYA TRANS).
+Portal E-Ticket Mitra Abadi Transport — PT MBAREP JAYA TRANS.
 
-## Status
-Frontend prototype. Fitur yang tersedia: formulir data tiket, pratinjau tiket, pilihan armada, QR berisi ringkasan data tiket, dan cetak/simpan PDF melalui dialog browser.
+## Aset dan aplikasi
+Paket lengkap aplikasi dan aset PNG berada di `mitra-abadi-eticket-studio.zip`. Build Cloudflare Pages mengekstrak paket ini ke folder `mitra-abadi-eticket/` dan menerbitkan folder tersebut sebagai situs statis.
 
-## Batasan penting
-Belum layak menerbitkan tiket pelanggan sungguhan. Belum tersedia autentikasi admin, database server, private ticket URL, audit pembayaran, endpoint verifikasi QR, pembatasan akses, maupun pengiriman WhatsApp otomatis. Jangan memasukkan data pribadi pelanggan nyata sebelum backend aman tersedia. Status pembayaran di form ini hanya tampilan dan bukan bukti pembayaran.
-
-## Menjalankan
-Buka `index.html` melalui hosting statis atau server lokal. Asset armada diletakkan di folder `assets/` dengan nama PNG yang dipanggil oleh halaman.
-
-## Identitas
+## Identitas perusahaan
 - Brand: Mitra Abadi Transport
 - Badan usaha: PT MBAREP JAYA TRANS
 - Email: info@mitraabadi.biz.id
 - WhatsApp: 0882-0192-70163
 - Website: https://mitraabadi.biz.id
+- Pemesanan: 24 jam
 
-## Deploy
-Dapat dipublikasikan melalui Cloudflare Pages setelah aset PNG ditambahkan dan backend produksi (auth, database, verifikasi) disiapkan.
+## Status aplikasi
+Versi yang ada saat ini adalah **frontend prototype** untuk membuat pratinjau tiket dan PDF. Data riwayat masih tersimpan di browser lokal. Status DP/Lunas pada formulir belum menjadi kontrol pembayaran server.
+
+## Syarat sebelum menerbitkan tiket pelanggan sungguhan
+Belum tersedia autentikasi admin server, database terpusat, tautan tiket privat, audit konfirmasi pembayaran, QR verification endpoint, atau pengiriman WhatsApp otomatis. Jangan gunakan prototipe ini sebagai bukti pembayaran atau tiket terverifikasi sampai komponen tersebut dibangun dan diuji.
+
+## Build Cloudflare Pages
+- Repository: ptmbarepjayatrans-sketch/mitra-abadi-eticket
+- Production branch: main
+- Build command: `unzip -o mitra-abadi-eticket-studio.zip -d .`
+- Output directory: `mitra-abadi-eticket`
+- Custom domain target: `eticket.mitraabadi.biz.id`
+
+Aset visual tetap menggunakan PNG/WEBP; source tidak menggunakan SVG.
