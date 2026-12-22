@@ -2,10 +2,33 @@
 
 Portal E-Ticket Mitra Abadi Transport — PT MBAREP JAYA TRANS.
 
-## Aset dan aplikasi
-Paket lengkap aplikasi dan aset PNG berada di `mitra-abadi-eticket-studio.zip`. Build Cloudflare Pages mengekstrak paket ini ke folder `mitra-abadi-eticket/` dan menerbitkan folder tersebut sebagai situs statis.
+## Infrastruktur
+- Cloudflare Pages project: `mitra-abadi-eticket`
+- Domain: `eticket.mitraabadi.biz.id`
+- Repository: `ptmbarepjayatrans-sketch/mitra-abadi-eticket`
+- D1 database: `mitra-abadi-eticket-db` (binding `DB`)
+- Static visual assets: 11 PNG files inside the ZIP package.
 
-## Identitas perusahaan
+## Fitur backend
+- Login admin menggunakan secret environment `ADMIN_PASSWORD`.
+- Session admin disimpan sebagai hash di D1, cookie HttpOnly, Secure, SameSite Strict.
+- Pembuatan draft tiket dan penerbitan setelah admin memilih DP dikonfirmasi atau Lunas.
+- Tautan tiket pelanggan menggunakan ID acak yang tidak mudah ditebak.
+- Halaman E-Ticket pelanggan dan endpoint QR verification.
+- Admin dapat mengubah status pembayaran dan mencabut penerbitan tiket.
+
+## Setup wajib sebelum operasional
+Cloudflare Pages project settings → Settings → Variables and Secrets → Production (dan Preview bila diperlukan):
+- Tambahkan secret bernama `ADMIN_PASSWORD` dengan password kuat milik admin.
+
+Tanpa secret tersebut, endpoint login sengaja menolak autentikasi. Jangan menaruh password di source code atau GitHub.
+
+## Build
+- Build command: `unzip -o mitra-abadi-eticket-studio.zip -d . && cp index.html mitra-abadi-eticket/index.html`
+- Output directory: `mitra-abadi-eticket`
+- Functions directory: `functions/`
+
+## Identitas
 - Brand: Mitra Abadi Transport
 - Badan usaha: PT MBAREP JAYA TRANS
 - Email: info@mitraabadi.biz.id
@@ -13,17 +36,4 @@ Paket lengkap aplikasi dan aset PNG berada di `mitra-abadi-eticket-studio.zip`. 
 - Website: https://mitraabadi.biz.id
 - Pemesanan: 24 jam
 
-## Status aplikasi
-Versi yang ada saat ini adalah **frontend prototype** untuk membuat pratinjau tiket dan PDF. Data riwayat masih tersimpan di browser lokal. Status DP/Lunas pada formulir belum menjadi kontrol pembayaran server.
-
-## Syarat sebelum menerbitkan tiket pelanggan sungguhan
-Belum tersedia autentikasi admin server, database terpusat, tautan tiket privat, audit konfirmasi pembayaran, QR verification endpoint, atau pengiriman WhatsApp otomatis. Jangan gunakan prototipe ini sebagai bukti pembayaran atau tiket terverifikasi sampai komponen tersebut dibangun dan diuji.
-
-## Build Cloudflare Pages
-- Repository: ptmbarepjayatrans-sketch/mitra-abadi-eticket
-- Production branch: main
-- Build command: `unzip -o mitra-abadi-eticket-studio.zip -d .`
-- Output directory: `mitra-abadi-eticket`
-- Custom domain target: `eticket.mitraabadi.biz.id`
-
-Aset visual tetap menggunakan PNG/WEBP; source tidak menggunakan SVG.
+Aset visual menggunakan PNG; source UI tidak memakai SVG.
