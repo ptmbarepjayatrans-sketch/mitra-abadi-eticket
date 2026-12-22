@@ -39,3 +39,5 @@ Tanpa secret tersebut, endpoint login sengaja menolak autentikasi. Jangan menaru
 Seluruh 11 aset PNG dari paket ZIP ditampilkan atau dipakai di website. Aset visual menggunakan PNG; source UI tidak memakai SVG.
 
 Asset build: extract the uploaded ZIP into the Pages output and generate a raster-image manifest during deployment.
+
+Visual policy: production ticket UI uses PNG, WebP, JPG, and JPEG assets only. SVG assets from the supplied ZIP are excluded during the Cloudflare Pages build. Photo crops use cover framing; logo and security marks retain contain framing.
