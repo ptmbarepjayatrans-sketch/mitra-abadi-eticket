@@ -34,7 +34,7 @@ async function loadAssets(){
  try{
   const res=await fetch("/assets-manifest.txt",{cache:"no-store"});
   if(!res.ok)throw new Error("manifest");
-  assetFiles=(await res.text()).split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  assetFiles=(await res.text()).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   $("assetCount").textContent=assetFiles.length+" aset gambar ditemukan";
   const grid=$("assetGrid");grid.innerHTML="";
   assetFiles.forEach(path=>{const card=document.createElement("div");card.className="assetcard";const im=document.createElement("img");im.loading="lazy";im.src="/"+path;im.alt=baseName(path);const cap=document.createElement("small");cap.textContent=baseName(path);card.append(im,cap);grid.append(card)});
