@@ -24,7 +24,7 @@ Cloudflare Pages project settings → Settings → Variables and Secrets → Pro
 Tanpa secret tersebut, endpoint login sengaja menolak autentikasi. Jangan menaruh password di source code atau GitHub.
 
 ## Build
-- Build command: `unzip -o mitra-abadi-eticket-studio.zip -d . && cp index.html mitra-abadi-eticket/index.html`
+- Build command: `unzip -o mitra-abadi-eticket-studio.zip -d . && cp index.html mitra-abadi-eticket/index.html && cp _headers mitra-abadi-eticket/_headers`
 - Output directory: `mitra-abadi-eticket`
 - Functions directory: `functions/`
 
