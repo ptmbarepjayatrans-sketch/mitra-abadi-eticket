@@ -37,3 +37,5 @@ Tanpa secret tersebut, endpoint login sengaja menolak autentikasi. Jangan menaru
 - Pemesanan: 24 jam
 
 Seluruh 11 aset PNG dari paket ZIP ditampilkan atau dipakai di website. Aset visual menggunakan PNG; source UI tidak memakai SVG.
+
+Asset build: extract the uploaded ZIP into the Pages output and generate a raster-image manifest during deployment.
