@@ -1,5 +1,30 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081a35">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WHQ5HDN9');</script>
+<!-- End Google Tag Manager -->
+<script>
+(function(){
+  function pushWhatsAppLead(label,href){
+    window.dataLayer=window.dataLayer||[];
+    var host='wa.me';
+    try{host=new URL(href||'https://wa.me/',location.href).hostname}catch(e){}
+    window.dataLayer.push({event:'whatsapp_click',event_category:'lead',event_label:label||'WhatsApp',link_url_host:host,page_path:location.pathname,page_title:document.title});
+  }
+  document.addEventListener('click',function(event){
+    var target=event.target;
+    if(!target||!target.closest)return;
+    var link=target.closest('a[href]');
+    if(link){
+      var href=link.getAttribute('href')||'';
+      if(/^https?:\\/\\/(?:wa\\.me|api\\.whatsapp\\.com|web\\.whatsapp\\.com|whatsapp\\.com)(?:[/:?#]|$)/i.test(href)){
+        pushWhatsAppLead((link.getAttribute('aria-label')||link.textContent||'WhatsApp').trim().slice(0,120),href);
+      }
+    }
+    if(target.closest('#share'))pushWhatsAppLead('E-Ticket WhatsApp share','https://wa.me/');
+  },true);
+})();
+</script>
 <title>E-Ticket Studio | Mitra Abadi Transport</title>
 <style>
 :root{--navy:#081a35;--blue:#123d70;--gold:#d7ad58;--gold2:#f3d995;--ink:#182b45;--muted:#77869a;--line:#e3e9f1;--paper:#fff;--bg:#f1f4f8}
