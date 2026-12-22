@@ -36,4 +36,4 @@ Tanpa secret tersebut, endpoint login sengaja menolak autentikasi. Jangan menaru
 - Website: https://mitraabadi.biz.id
 - Pemesanan: 24 jam
 
-Aset visual menggunakan PNG; source UI tidak memakai SVG.
+Seluruh 11 aset PNG dari paket ZIP ditampilkan atau dipakai di website. Aset visual menggunakan PNG; source UI tidak memakai SVG.
